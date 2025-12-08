@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITLab Secure - NEAC | An toàn Thông tin Hàng đầu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0052cc;
+            --secondary-color: #00b8d4;
+            --accent-color: #ff6b00;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --gradient-1: linear-gradient(135deg, #0052cc 0%, #00b8d4 100%);
+            --gradient-2: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--gradient-1);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--text-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-1);
+            color: var(--text-light);
+            padding: 150px 2rem 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path fill="%23ffffff" fill-opacity="0.05" d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80L1200,75L1200,120L1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path></svg>') repeat-x;
+            background-size: cover;
+            animation: wave 10s linear infinite;
+        }
+
+        @keyframes wave {
+            0% { background-position-x: 0; }
+            100% { background-position-x: 1200px; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--text-light);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 107, 0, 0.3);
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 0, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .about-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Certifications Section */
+        .certifications {
+            background: var(--light-bg);
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .cert-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .cert-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .cert-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .cert-badge {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient-2);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--text-light);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .cert-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .cert-card p {
+            color: #666;
+        }
+
+        /* Demo Tools Section */
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .demo-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .demo-image {
+            width: 100%;
+            height: 200px;
+            background: var(--gradient-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .demo-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .demo-content {
+            padding: 2rem;
+        }
+
+        .demo-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .demo-content p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .demo-button {
+            display: inline-block;
+            background: var(--gradient-1);
+            color: var(--text-light);
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .demo-button:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 82, 204, 0.3);
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--dark-bg);
+            color: var(--text-light);
+        }
+
+        .features .section-title {
+            color: var(--text-light);
+        }
+
+        .features .section-subtitle {
+            color: #ccc;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-light);
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            margin-top: 2rem;
+            color: #888;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .demo-grid,
+            .about-grid,
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">🛡️</div>
+                <span>ITLab Secure</span>
+            </div>
+            <ul>
+                <li><a href="#home">Trang chủ</a></li>
+                <li><a href="#about">Giới thiệu</a></li>
+                <li><a href="#certifications">Chứng nhận</a></li>
+                <li><a href="#demo">Demo Tools</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>ITLab Secure - NEAC</h1>
+            <p>Giải pháp An toàn Thông tin Toàn diện cho Doanh nghiệp Hiện đại</p>
+            <a href="#demo" class="cta-button">Khám phá ngay →</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">Giới thiệu</h2>
+        <p class="section-subtitle">ITLab Secure - Đơn vị hàng đầu trong lĩnh vực An toàn Thông tin của NEAC</p>
+        
+        <div class="about-grid">
+            <div class="about-card fade-in">
+                <div class="card-icon">🎯</div>
+                <h3>Chức năng</h3>
+                <p>Nghiên cứu, phát triển và triển khai các giải pháp bảo mật tiên tiến. Đánh giá, kiểm tra an ninh hệ thống và ứng dụng. Tư vấn chiến lược bảo mật toàn diện cho doanh nghiệp.</p>
+            </div>
+
+            <div class="about-card fade-in">
+                <div class="card-icon">🚀</div>
+                <h3>Nhiệm vụ</h3>
+                <p>Bảo vệ tài sản số và thông tin quan trọng của khách hàng. Đào tạo nâng cao nhận thức về an ninh mạng. Phát triển các công cụ bảo mật tiên tiến và hiệu quả.</p>
+            </div>
+
+            <div class="about-card fade-in">
+                <div class="card-icon">💡</div>
+                <h3>Tầm nhìn</h3>
+                <p>Trở thành đơn vị bảo mật hàng đầu khu vực. Tiên phong trong nghiên cứu và ứng dụng công nghệ bảo mật mới. Xây dựng hệ sinh thái an toàn thông tin bền vững.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Điểm nổi bật</h2>
+        <p class="section-subtitle">Những lý do khách hàng tin tưởng chọn ITLab Secure</p>
+        
+        <div class="features-list">
+            <div class="feature-item fade-in">
+                <div class="feature-icon">⚡</div>
+                <h4>Phản ứng nhanh</h4>
+                <p>Đội ngũ sẵn sàng 24/7</p>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-icon">🔒</div>
+                <h4>Bảo mật tối đa</h4>
+                <p>Công nghệ tiên tiến nhất</p>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-icon">👥</div>
+                <h4>Chuyên gia giàu kinh nghiệm</h4>
+                <p>Hơn 10 năm trong ngành</p>
+            </div>
+            <div class="feature-item fade-in">
+                <div class="feature-icon">📊</div>
+                <h4>Báo cáo chi tiết</h4>
+                <p>Phân tích chuyên sâu</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="certifications">
+        <h2 class="section-title">Chứng nhận & Tiêu chuẩn</h2>
+        <p class="section-subtitle">Được công nhận bởi các tổ chức quốc tế uy tín</p>
+        
+        <div class="cert-grid">
+            <div class="cert-card fade-in">
+                <div class="cert-badge">📜</div>
+                <h3>ISO/IEC 27001</h3>
+                <p>Hệ thống Quản lý An toàn Thông tin</p>
+                <p><strong>Năm cấp:</strong> 2023</p>
+            </div>
+
+            <div class="cert-card fade-in">
+                <div class="cert-badge">🏆</div>
+                <h3>ISO/IEC 27017</h3>
+                <p>Bảo mật Dịch vụ Đám mây</p>
+                <p><strong>Năm cấp:</strong> 2023</p>
+            </div>
+
+            <div class="cert-card fade-in">
+                <div class="cert-badge">🛡️</div>
+                <h3>ISO/IEC 27018</h3>
+                <p>Bảo vệ Dữ liệu Cá nhân trên Cloud</p>
+                <p><strong>Năm cấp:</strong> 2024</p>
+            </div>
+
+            <div class="cert-card fade-in">
+                <div class="cert-badge">✅</div>
+                <h3>ISO 9001:2015</h3>
+                <p>Hệ thống Quản lý Chất lượng</p>
+                <p><strong>Năm cấp:</strong> 2022</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Tools Section -->
+    <section id="demo">
+        <h2 class="section-title">Demo Tools</h2>
+        <p class="section-subtitle">Trải nghiệm các công cụ bảo mật tiên tiến của chúng tôi</p>
+        
+        <div class="demo-grid">
+            <div class="demo-card fade-in">
+                <div class="demo-image">🔍</div>
+                <div class="demo-content">
+                    <h3>Vulnerability Scanner</h3>
+                    <p>Công cụ quét và phát hiện lỗ hổng bảo mật tự động trên hệ thống, ứng dụng web và mạng. Hỗ trợ hơn 50,000 CVE patterns.</p>
+                    <a href="#" class="demo-button">Dùng thử →</a>
+                </div>
+            </div>
+
+            <div class="demo-card fade-in">
+                <div class="demo-image">🛡️</div>
+                <div class="demo-content">
+                    <h3>Penetration Testing Tool</h3>
+                    <p>Mô phỏng các cuộc tấn công mạng để kiểm tra độ bảo mật của hệ thống. Bao gồm OWASP Top 10 và các kịch bản tấn công phức tạp.</p>
+                    <a href="#" class="demo-button">Dùng thử →</a>
+                </div>
+            </div>
+
+            <div class="demo-card fade-in">
+                <div class="demo-image">📊</div>
+                <div class="demo-content">
+                    <h3>Security Analytics Dashboard</h3>
+                    <p>Giám sát và phân tích mối đe dọa bảo mật theo thời gian thực. Tích hợp AI/ML để phát hiện anomaly và dự đoán rủi ro.</p>
+                    <a href="#" class="demo-button">Dùng thử →</a>
+                </div>
+            </div>
+
+            <div class="demo-card fade-in">
+                <div class="demo-image">🔐</div>
+                <div class="demo-content">
+                    <h3>Encryption Manager</h3>
+                    <p>Quản lý và mã hóa dữ liệu nhạy cảm với các thuật toán tiên tiến (AES-256, RSA-4096). Hỗ trợ key management và rotation tự động.</p>
+                    <a href="#" class="demo-button">Dùng thử →</a>
+                </div>
+            </div>
+
+            <div class="demo-card fade-in">
+                <div class="demo-image">🚨</div>
+                <div class="demo-content">
+                    <h3>Incident Response Platform</h3>
+                    <p>Nền tảng phản ứng sự cố bảo mật tích hợp SIEM, SOAR và threat intelligence. Tự động hóa quy trình xử lý và báo cáo.</p>
+                    <a href="#" class="demo-button">Dùng thử →</a>
+                </div>
+            </div>
+
+            <div class="demo-card fade-in">
+                <div class="demo-image">🌐</div>
+                <div class="demo-content">
+                    <h3>Web Application Firewall</h3>
+                    <p>Tường lửa ứng dụng web với khả năng chống SQL Injection, XSS, CSRF và các tấn công web phổ biến. Cập nhật rule liên tục.</p>
+                    <a href="#" class="demo-button">Dùng thử →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>ITLab Secure - NEAC</h4>
+                <p>Đối tác tin cậy trong lĩnh vực</p>
+                <p>An toàn Thông tin</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">💼</a>
+                    <a href="#" class="social-icon">📧</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Liên hệ</h4>
+                <p>📧 Email: security@neac.vn</p>
+                <p>📞 Hotline: 1900-xxxx</p>
+                <p>📍 Địa chỉ: Hà Nội, Việt Nam</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Dịch vụ</h4>
+                <a href="#">Đánh giá bảo mật</a>
+                <a href="#">Kiểm tra thâm nhập</a>
+                <a href="#">Tư vấn ISO 27001</a>
+                <a href="#">Đào tạo an ninh mạng</a>
+            </div>
+
+            <div class="footer-section">
+                <h4>Tài nguyên</h4>
+                <a href="#">Blog bảo mật</a>
+                <a href="#">Tài liệu kỹ thuật</a>
+                <a href="#">Case Studies</a>
+                <a href="#">Security Alerts</a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2025 ITLab Secure - NEAC. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Add active state to navigation
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

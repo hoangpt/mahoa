@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secure-app-deploy
+spec:
+  replicas: 3               # Chạy 3 bản sao (High Availability)
+  selector:
+    matchLabels:
+      app: secure-web
+  template:
+    metadata:
+      labels:
+        app: secure-web
+    spec:
+      containers:
+      - name: my-container
+        image: my-secure-app:v1
+        imagePullPolicy: Never  # Quan trọng: Bảo K8s dùng image cục bộ, đừng tải từ mạng
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "256Mi"     # Yêu cầu tài nguyên tối thiểu
+            cpu: "250m"
+          limits:
+            memory: "512Mi"     # Giới hạn tài nguyên tối đa
+            cpu: "500m"
